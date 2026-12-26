@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f4f7f1"><meta name="google-site-verification" content="8JGTRec2DVEQPHu5UT5Fxi_w1R2ti6i92gi1oAg7WQw"><title>DayWell — Health &amp; Fitness Tracker</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7f1;color:#293a30;font:15px system-ui, sans-serif}.wrap{max-width:1050px;margin:auto;padding:25px}.top,.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{display:flex;align-items:center;gap:12px}.logo{background:linear-gradient(140deg,#a9c9ad,#638c70);color:white;border-radius:15px;padding:12px;font-size:22px}.muted,small{color:#819087}.intro{margin:35px 0 22px}.intro h1{font-size:30px;margin:0 0 5px;letter-spacing:-1px}.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:18px}.left,.right{display:grid;gap:18px;align-content:start}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.card,.stat{background:white;border:1px solid #eaf0e9;border-radius:22px;padding:20px;box-shadow:0 9px 28px #2848330c}.stat{padding:16px}.stat strong{display:block;font-size:24px;margin:8px 0 2px}.stat span{font-size:12px;color:#819087}h2{font-size:16px;margin:0}.desc{font-size:12px;color:#819087;margin-top:5px}button{border:0;border-radius:12px;padding:10px 13px;background:#e7f0e7;color:#456d51;font-weight:650;cursor:pointer}.track{height:9px;background:#edf2ec;border-radius:20px;margin:16px 0 7px;overflow:hidden}.track div{height:100%;background:linear-gradient(90deg,#9fc4a5,#638d70);width:54%;border-radius:20px}.hint{font-size:11px;color:#819087}.chart{height:145px;display:flex;align-items:end;gap:12px;padding-top:12px}.day{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;gap:7px;height:100%}.barbg{height:115px;width:100%;background:#f3f7f1;border-radius:9px;display:flex;align-items:end;overflow:hidden}.bar{width:100%;background:linear-gradient(#b7d2ba,#739a7a);border-radius:9px 9px 0 0}.day label{font-size:10px;color:#819087}.moods,.water,.actions{display:flex;gap:8px;margin-top:16px}.mood{flex:1;background:#f6f8f4;font-size:20px;padding:10px 3px;border:1px solid transparent}.mood small{display:block;font-size:10px;margin-top:4px}.mood.active{border-color:#8db394;background:#edf5ed}.glass{flex:1;height:36px;border-radius:9px;background:#edf4f1;display:grid;place-items:center;color:#71978b}.glass.full{background:#dcece4}.sleep{font-size:29px;font-weight:750;margin-top:13px}.sleep small{font-size:12px;font-weight:400}.habit{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #edf1eb;font-size:13px}.habit:last-child{border:0}.habit input{accent-color:#71977e}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:15px}.calendar span{text-align:center;color:#819087;font-size:11px;padding:5px}.calendar button{padding:8px 0;font-size:11px;background:#f5f8f3}.calendar .today{background:#dcebe0}.calendar .done{background:#eaf2e9}.badge{display:flex;align-items:center;gap:12px;background:#fbf7ef;border-radius:14px;padding:13px;margin-top:14px}.badgeicon{background:#f3e7c9;border-radius:12px;padding:12px;font-size:20px}.footer{text-align:center;font-size:11px;color:#9aa69d;margin:24px 0;line-height:1.6}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#30483a;color:white;padding:11px 16px;border-radius:12px;opacity:0;transition:.2s}.toast.show{opacity:1}
+@media(max-width:760px){.wrap{padding:17px 13px}.grid{grid-template-columns:1fr}.intro h1{font-size:26px}.date{display:none}.card{padding:17px}}@media(max-width:390px){.stats{grid-template-columns:1fr}.stat{display:flex;align-items:center;gap:12px}.stat strong{margin:0}}
+</style>
+<style>
+.dw-plans{max-width:1100px;margin:30px auto;padding:22px;color:#26392e}
+.dw-plans .intro{text-align:center;max-width:650px;margin:0 auto 22px}
+.dw-plans h2{font-size:clamp(24px,4vw,32px);margin:0 0 8px}
+.dw-muted{color:#718078}
+.dw-plan-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.dw-plan{background:#fff;border:1px solid #e3ebe4;border-radius:20px;padding:22px;box-shadow:0 10px 28px rgba(30,55,38,.06);display:flex;flex-direction:column}
+.dw-plan.featured{border:2px solid #568568}
+.dw-plan .tag{font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:800;color:#4e8060}
+.dw-plan h3{font-size:22px;margin:8px 0 4px}
+.dw-price{font-size:27px;font-weight:800;margin:10px 0}
+.dw-price small{font-size:12px;font-weight:500;color:#718078}
+.dw-plan ul{padding-left:19px;line-height:1.9;color:#58695e;flex:1}
+.dw-plan button{border:0;border-radius:12px;padding:12px 14px;background:#4d7e60;color:white;font-weight:700}
+.dw-plan button.secondary{background:#edf3ee;color:#304738}
+.dw-plan button:disabled{opacity:.75}
+.dw-plan-note{text-align:center;font-size:12px;color:#718078;max-width:760px;margin:16px auto 0}
+@media(max-width:760px){.dw-plan-grid{grid-template-columns:1fr}.dw-plans{padding:14px}}
+</style>
+
+<style>input:not([type=checkbox]),textarea{font:inherit;border:1px solid #eaf0e9;border-radius:12px;padding:10px 13px;max-width:100%;min-width:0}textarea{width:100%;margin:12px 0 8px}.actions{flex-wrap:wrap}.moods{flex-wrap:wrap}button.glass{padding:0;min-width:0}#history p{margin:0;padding:10px 0;border-bottom:1px solid #edf1eb;font-size:13px;overflow-wrap:anywhere}:focus-visible{outline:3px solid #6bbd99}</style><style>.tabs{display:flex;gap:8px;position:sticky;top:0;z-index:2;background:#f4f7f1;padding:10px 0;margin-top:12px}.tabs button{flex:1;min-height:48px;background:#e3f3eb;color:#237a59;font:700 15px system-ui,sans-serif}.tabs button[aria-current=page]{background:#237a59;color:#fff}.view[hidden]{display:none}.view .dw-plans{margin:0 auto;padding:0}.grid>*{min-width:0}</style></head><body><div class="wrap">
+<header class="top"><div class="brand"><div class="logo">✿</div><div><b style="font-size:21px">DayWell</b><br><small>Your wellness space</small></div></div><span class="date muted" id="date"></span></header>
+<nav class="tabs" aria-label="Sections"><button data-tab="today">Today</button><button data-tab="progress">Progress</button><button data-tab="plans">Plans</button><button data-tab="data">Data</button></nav><section class="intro"><h1>A little better, every day.</h1><span class="muted">Take a moment to check in with yourself. Progress can be gentle.</span></section>
+<div class="view" id="view-today"><div class="stats"><div class="stat">👟<strong id="steps">3,250</strong><span>Steps today</span></div><div class="stat">💧<strong id="waterstat">3 / 8</strong><span>Glasses of water</span></div><div class="stat">🌙<strong id="sleepstat">8.0 h</strong><span>Sleep logged</span></div></div>
+<div class="grid"><main class="left"><section class="card"><div class="row"><div><h2>Today's movement</h2><div class="desc">Your flexible daily step goal</div></div><button id="editsteps">Edit steps</button></div><div class="track"><div id="stepbar"></div></div><div class="hint" id="stepcaption"></div><div class="actions"><input id="stepadd" type="number" min="1" placeholder="Add steps" aria-label="Steps to add"><button id="addsteps">Add steps</button><button id="resetsteps">Reset</button></div><div class="actions"><input id="stepgoal" type="number" min="1" max="50000" aria-label="Step goal"><button id="savegoal">Set goal</button></div></section><section class="card"><h2>Activities</h2><div class="desc">Rest days count too.</div><div class="habit"><label for="a0">🚶 Walk</label><input id="a0" type="checkbox" data-activity="Walk"></div><div class="habit"><label for="a1">⚽ Sport or a game</label><input id="a1" type="checkbox" data-activity="Sport"></div><div class="habit"><label for="a2">🧘 Stretching</label><input id="a2" type="checkbox" data-activity="Stretch"></div><div class="habit"><label for="a3">🚲 Cycling</label><input id="a3" type="checkbox" data-activity="Cycling"></div><div class="habit"><label for="a4">✨ Something else</label><input id="a4" type="checkbox" data-activity="Other"></div></section><section class="card"><h2>Daily reflection</h2><div class="desc">One good thing from today?</div><textarea id="reflection" rows="4" aria-label="One good thing from today"></textarea><button id="savereflection">Save note</button><div class="hint" id="notesaved" role="status"></div></section><section class="card"><h2>Daily reminder 🌱</h2><div class="desc">Health is about how you feel, not a perfect number. Rest when you need to, eat regular balanced meals, and ask a trusted adult or health professional about any concerns.</div></section></main><aside class="right"><section class="card"><h2>How are you feeling?</h2><div class="desc" id="moodstatus"></div><div class="moods"><button class="mood" data-mood="Great">😊<small>Great</small></button><button class="mood" data-mood="Okay">🙂<small>Okay</small></button><button class="mood" data-mood="Low">😕<small>Low</small></button><button class="mood" data-mood="Tired">😴<small>Tired</small></button><button class="mood" data-mood="Stressed">😟<small>Stressed</small></button></div></section><section class="card"><div class="row"><div><h2>Hydration</h2><div class="desc">Keep a glass nearby</div></div>💧</div><div class="water" id="glasses"></div><div class="row"><span class="hint" id="watercaption"></span><button id="waterreset">Reset</button><button id="wateradd">+ Add glass</button></div></section><section class="card"><h2>Sleep check-in</h2><div class="desc">How much rest did you get?</div><div class="sleep"><span id="sleephours">8.0</span> <small>hours</small></div><div class="actions"><button id="less">− 30 min</button><button id="more">+ 30 min</button></div><div class="actions"><input id="sleepinput" type="number" min="0" max="24" step=".5" placeholder="Hours" aria-label="Hours slept"><button id="savesleep">Save sleep</button></div></section><section class="card"><h2>Gentle habits</h2><div class="desc">Choose what feels manageable today.</div><div class="habit"><label for="h1">I took a screen break</label><input id="h1" type="checkbox" data-habit="Screen break"></div><div class="habit"><label for="h2">I spent a little time outside</label><input id="h2" type="checkbox" data-habit="Time outside"></div><div class="habit"><label for="h3">I made time to relax</label><input id="h3" type="checkbox" data-habit="Relaxed"></div></section><section class="card"><h2>Little wins</h2><div class="badge"><div class="badgeicon">🌱</div><div><b>Fresh start</b><br><small id="win"></small></div></div></section></aside></div></div><div class="view" id="view-progress"><div class="grid"><main class="left"><section class="card"><div class="row"><div><h2>Your weekly rhythm</h2><div class="desc">A simple view of your movement</div></div><span class="hint">Last 7 days</span></div><div class="chart" id="chart"></div></section><section class="card"><h2>Water this week</h2><div class="desc">Glasses per day</div><div class="chart" id="c-water"></div></section><section class="card"><h2>Sleep this week</h2><div class="desc">Hours per night</div><div class="chart" id="c-sleep"></div></section></main><aside class="right"><section class="card"><div class="row"><div><h2>Monthly calendar</h2><div class="desc">Small check-ins add up</div></div><span class="hint" id="month"></span></div><div class="calendar" id="calendar"></div></section><section class="card"><h2>History</h2><div class="desc">Your saved days</div><div id="history"></div></section></aside></div></div><div class="view" id="view-plans"><section class="dw-plans" id="daywell-plans">
+ <div class="intro"><div class="tag">DayWell memberships</div>
+  <h2>Choose the plan that suits you</h2>
+  <p class="dw-muted">Start with the free plan. Upgrade when you want additional features.</p>
+ </div>
+ <div class="dw-plan-grid">
+  <article class="dw-plan">
+   <div class="tag">Start here</div><h3>Free</h3><div class="dw-price">R0 <small>/ forever</small></div>
+   <p class="dw-muted">The essentials for everyday wellness.</p>
+   <ul><li>Daily wellness dashboard</li><li>Basic activity and habit tracking</li><li>7-day progress overview</li><li>Manual data export and import</li></ul>
+   <button class="secondary" disabled>Your free plan</button>
+  </article>
+  <article class="dw-plan featured">
+   <div class="tag">More insights</div><h3>Pro</h3><div class="dw-price">Coming soon <small>/ price to be announced</small></div>
+   <p class="dw-muted">Extra tools for a deeper view of your routines.</p>
+   <ul><li>Everything in Free</li><li>Longer activity history</li><li>Expanded weekly and monthly insights</li><li>Custom reminders and goals</li><li>Future multi-device sync, once connected</li></ul>
+   <button disabled>Pro — coming soon</button>
+  </article>
+  <article class="dw-plan">
+   <div class="tag">Complete toolkit</div><h3>Deluxe</h3><div class="dw-price">Coming soon <small>/ price to be announced</small></div>
+   <p class="dw-muted">The most complete planned DayWell experience.</p>
+   <ul><li>Everything in Pro</li><li>Advanced personal dashboards</li><li>Expanded downloadable reports</li><li>Priority support options</li><li>Future connected-device features, subject to compatibility</li></ul>
+   <button class="secondary" disabled>Deluxe — coming soon</button>
+  </article>
+ </div>
+ <p class="dw-plan-note">Subscriptions and payments are not active. This website does not collect payment details. Before launch, connect secure accounts, server-side plan checks, clear renewal and cancellation terms, and a trusted payment provider for supported countries. Planned features are not available yet.</p>
+</section>
+
+</div><div class="view" id="view-data"><div class="grid"><main class="left"><section class="card"><h2>Back up your data</h2><p class="desc">The file includes your mood and notes, so keep it private.</p><button id="export">Export backup</button><p><label>Import backup <input type="file" id="import" accept=".json,application/json"></label></p><p id="msg" role="status"></p></section></main><aside class="right"><section class="card"><h2>Account and plan</h2><p>Free plan.</p><p><input type="email" id="email" placeholder="Your email" aria-label="Your email"></p><div class="actions"><button id="signin">Email me a sign-in link</button><button id="signout">Sign out</button><button id="wipe">Delete cloud data</button></div><p id="cloudmsg" role="status"></p><p class="desc">Paid plans are not available yet.</p></section></aside></div></div><div class="footer">DayWell is a personal wellbeing tracker, not a medical device.<br>DayWell saves entries in this browser.</div></div>
+<script>
+const $=id=>document.getElementById(id),all=s=>[...document.querySelectorAll(s)];
+const KEY='daywell-v2',OLD='daywell-v1';
+// Foundations: switch on only once a secure backend exists. Never put secret keys here.
+const CONFIG={cloud:false,payments:false,plans:{free:{sync:false},plus:{sync:true}}};
+const iso=d=>d.toLocaleDateString('en-CA');
+const num=(v,max)=>Math.min(max,Math.max(0,Number(v)||0));
+const text=(v,n)=>typeof v==='string'?v.slice(0,n):'';
+const isObj=v=>v&&typeof v==='object'&&!Array.isArray(v);
+function clean(d){return{steps:Math.floor(num(d.steps,1e6)),goal:Math.floor(num(d.goal,50000))||6000,water:Math.floor(num(d.water,8)),sleep:d.sleep===''||d.sleep==null?'':String(num(d.sleep,24)),mood:text(d.mood,20),activities:Array.isArray(d.activities)?d.activities.filter(a=>typeof a==='string').slice(0,10).map(a=>a.slice(0,30)):[],reflection:text(d.reflection,5000),habits:Array.isArray(d.habits)?d.habits.filter(a=>typeof a==='string').slice(0,10).map(a=>a.slice(0,30)):[],updatedAt:num(d.updatedAt,8e15)}}
+// Storage adapter: a cloud version would offer the same load() and save().
+const store={ok:true,
+ read(k){const s=localStorage.getItem(k);return s?JSON.parse(s):null},
+ load(){try{const v=this.read(KEY);if(v)return v;const o=this.read(OLD),days={};if(o&&o.date)days[o.date]=clean(o);return{version:2,days}}catch(e){this.ok=false;return{version:2,days:{}}}},
+ save(s){if(!this.ok)return false;try{localStorage.setItem(KEY,JSON.stringify(s));return true}catch(e){return false}}};
+let state=store.load(),dateKey,data;
+function openDay(){dateKey=iso(new Date());const last=Object.keys(state.days).sort().pop();data=state.days[dateKey]||clean({goal:last&&state.days[last].goal});$('reflection').value=data.reflection;$('notesaved').textContent=''}
+const fresh=()=>{if(iso(new Date())!==dateKey){openDay();render();return true}return false};
+function save(){data.updatedAt=Date.now();state.days[dateKey]=data;if(!store.save(state))$('msg').textContent=$('notesaved').textContent='Could not save in this browser.';render()}
+function render(){
+ $('date').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+ $('steps').textContent=data.steps.toLocaleString();$('stepgoal').value=data.goal;
+ $('stepbar').style.width=Math.min(100,data.steps/data.goal*100)+'%';$('stepcaption').textContent=data.steps.toLocaleString()+' of '+data.goal.toLocaleString()+' steps';
+ $('waterstat').textContent=data.water+' / 8';$('watercaption').textContent=data.water+' of 8 glasses';
+ $('glasses').replaceChildren(...Array.from({length:8},(_,i)=>{const b=document.createElement('button');b.className='glass'+(i<data.water?' full':'');b.textContent=i<data.water?'●':'○';b.ariaLabel='Set water to '+(i+1);b.onclick=()=>act(()=>data.water=i+1);return b}));
+ $('sleephours').textContent=data.sleep||'—';$('sleepstat').textContent=data.sleep?data.sleep+' h':'—';
+ $('moodstatus').textContent=data.mood?'Today you felt: '+data.mood+'.':'There is no right answer.';
+ all('[data-mood]').forEach(b=>b.classList.toggle('active',b.dataset.mood===data.mood));
+ all('[data-activity]').forEach(c=>c.checked=data.activities.includes(c.dataset.activity));
+ all('[data-habit]').forEach(c=>c.checked=(data.habits||[]).includes(c.dataset.habit));
+ $('win').textContent=state.days[dateKey]?"You've checked in with DayWell.":'Log anything today to earn your first win.';
+ calendar();
+ const week=Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return d});
+ for(const[m,id]of[['steps','chart'],['water','c-water'],['sleep','c-sleep']]){const n=week.map(d=>Number((state.days[iso(d)]||{})[m])||0),max=Math.max(1,...n);
+  $(id).innerHTML=week.map((d,i)=>`<div class="day" title="${n[i]}"><div class="barbg"><div class="bar" style="height:${n[i]/max*100}%"></div></div><label>${d.toLocaleDateString(undefined,{weekday:'narrow'})}</label></div>`).join('')}
+ const rows=Object.keys(state.days).sort().reverse().map(k=>{const d=state.days[k],p=document.createElement('p');p.textContent=[k+': '+d.steps.toLocaleString()+' steps',d.water+' glasses',d.sleep&&d.sleep+' hrs sleep',d.mood,d.activities.join(', '),(d.habits||[]).join(', '),d.reflection].filter(Boolean).join(' · ');return p});
+ $('history').replaceChildren(...rows);if(!rows.length)$('history').textContent='Log something today and it will appear here.';
+}
+function calendar(){
+ const n=new Date(),y=n.getFullYear(),m=n.getMonth();
+ $('month').textContent=n.toLocaleDateString(undefined,{month:'long',year:'numeric'});
+ const c=['S','M','T','W','T','F','S'].map(t=>`<span>${t}</span>`);
+ for(let i=0;i<new Date(y,m,1).getDay();i++)c.push('<span></span>');
+ for(let d=1;d<=new Date(y,m+1,0).getDate();d++)c.push(`<button class="${d===n.getDate()?'today':state.days[iso(new Date(y,m,d))]?'done':''}">${d}</button>`);
+ $('calendar').innerHTML=c.join('');
+}
+// If the date changed while the page was open, start the new day before applying the action.
+function act(fn){fresh();fn();save()}
+$('addsteps').onclick=()=>{const n=Math.floor(Number($('stepadd').value));if(n>0){act(()=>data.steps+=n);$('stepadd').value=''}};
+$('resetsteps').onclick=()=>act(()=>data.steps=0);
+$('savegoal').onclick=()=>{const n=Math.floor(Number($('stepgoal').value));if(n>0)act(()=>data.goal=Math.min(n,50000))};
+$('wateradd').onclick=()=>act(()=>data.water=Math.min(8,data.water+1));
+$('waterreset').onclick=()=>act(()=>data.water=0);
+$('savesleep').onclick=()=>{const v=$('sleepinput').value,n=Number(v);if(v!==''&&n>=0&&n<=24){act(()=>data.sleep=String(n));$('sleepinput').value=''}};
+all('[data-mood]').forEach(b=>b.onclick=()=>act(()=>data.mood=b.dataset.mood));
+all('[data-habit]').forEach(x=>x.onchange=()=>{const h=all('[data-habit]:checked').map(c=>c.dataset.habit);act(()=>data.habits=h)});
+all('[data-activity]').forEach(x=>x.onchange=()=>{const a=all('[data-activity]:checked').map(c=>c.dataset.activity);act(()=>data.activities=a)});
+$('savereflection').onclick=()=>{const t=$('reflection').value;fresh();data.reflection=t;$('reflection').value=t;$('notesaved').textContent='Saved on this device.';save()};
+$('export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));a.download='daywell-backup-'+dateKey+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+$('import').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{
+ const j=JSON.parse(await f.text());let days=j.version===2&&isObj(j.days)?j.days:j.date?{[j.date]:j}:null;
+ if(!days)throw 0;let n=0;
+ for(const[k,v]of Object.entries(days)){if(!/^\d{4}-\d{2}-\d{2}$/.test(k)||!isObj(v))continue;const c=clean(v);if(!state.days[k]||c.updatedAt>state.days[k].updatedAt){state.days[k]=c;n++}}
+ const ok=store.save(state);openDay();render();$('msg').textContent=ok?n+' days imported. Newer entries already here were kept.':'Imported, but this browser could not save it.';
+}catch(x){$('msg').textContent='That file is not a DayWell backup.'}e.target.value=''};
+document.addEventListener('visibilitychange',fresh);
+$('editsteps').onclick=()=>{const v=prompt('Enter your step count for today:',data.steps);if(v!==null&&v.trim()!==''&&+v>=0)act(()=>data.steps=Math.round(+v))};
+const nudge=h=>act(()=>data.sleep=String(Math.max(0,Math.min(24,(Number(data.sleep)||0)+h))));
+$('less').onclick=()=>nudge(-.5);$('more').onclick=()=>nudge(.5);
+openDay();render();
+function tab(id){all('.view').forEach(v=>v.hidden=v.id!=='view-'+id);all('[data-tab]').forEach(t=>t.setAttribute('aria-current',t.dataset.tab===id?'page':'false'));window.scrollTo(0,0)}
+all('[data-tab]').forEach(t=>t.onclick=()=>tab(t.dataset.tab));tab('today');
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+// Fill these in to turn on cloud sync. Use the publishable (anon) key only.
+const SUPABASE_URL='YOUR_PROJECT_URL', SUPABASE_KEY='YOUR_PUBLISHABLE_KEY';
+(()=>{
+const say=t=>$('cloudmsg').textContent=t;
+// Bring over history saved by the earlier paste-in block.
+try{const old=JSON.parse(localStorage.getItem('daywell-history'))||{};for(const k in old)if(!state.days[k])state.days[k]=clean(old[k]);store.save(state);openDay();render()}catch(e){}
+if(!SUPABASE_URL.startsWith('https://')||!window.supabase){['signin','signout','wipe'].forEach(i=>$(i).disabled=true);return say('Cloud sync is not set up yet. Your data is on this device.')}
+const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let user=null,timer;
+say('Not signed in.');
+async function sync(){
+ if(!user)return;
+ const owner=localStorage.getItem('daywell-owner');
+ if(owner&&owner!==user.id)return say('This device holds another account’s data, so sync is off.');
+ localStorage.setItem('daywell-owner',user.id);
+ const {data:rows,error}=await db.from('days').select('date,data,updated_at');
+ if(error)return say('Sync failed: '+error.message);
+ const remote={};let pulled=false;
+ for(const r of rows){remote[r.date]=r.updated_at;if(!state.days[r.date]||r.updated_at>state.days[r.date].updatedAt){state.days[r.date]=clean(r.data);pulled=true}}
+ const push=Object.entries(state.days).filter(([d,v])=>!(d in remote)||v.updatedAt>remote[d]).map(([d,v])=>({user_id:user.id,date:d,data:v,updated_at:v.updatedAt}));
+ if(push.length){const res=await db.from('days').upsert(push);if(res.error)return say('Sync failed: '+res.error.message)}
+ if(pulled){store.save(state);openDay();render()}
+ say('Synced as '+user.email);
+}
+const prev=save;
+save=()=>{prev();clearTimeout(timer);timer=setTimeout(sync,1500)};
+$('signin').onclick=async()=>{const {error}=await db.auth.signInWithOtp({email:$('email').value,options:{emailRedirectTo:location.origin+location.pathname}});say(error?error.message:'Check your email for the link.')};
+$('signout').onclick=async()=>{await db.auth.signOut();say('Signed out.')};
+$('wipe').onclick=async()=>{if(!user||!confirm('Delete all your cloud data?'))return;const {error}=await db.from('days').delete().eq('user_id',user.id);if(error)return say(error.message);await db.auth.signOut();say('Cloud data deleted. Data on this device is still here.')};
+db.auth.onAuthStateChange((_,s)=>{user=s&&s.user;if(user)setTimeout(sync,0)});
+})();
+</script>
+</body></html>
